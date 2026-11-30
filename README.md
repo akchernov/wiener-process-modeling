@@ -2,7 +2,7 @@
 
 How much later does a coarse simulation grid detect the first large increment of Brownian motion? This study compares three nested grids on the same simulated paths, estimates first-passage probabilities at fixed deadlines, and measures how a finite observation horizon affects what can be inferred.
 
-Use the [interactive Russian-language dashboard](docs/index.html) locally, read the [research notebook](notebooks/first_passage.ipynb), or inspect the [baseline](reports/baseline/estimates.json) and [high-barrier](reports/high-barrier/estimates.json) results.
+Run the [interactive Russian-language dashboard](https://akchernov.github.io/wiener-process-modeling/), read the [research notebook](notebooks/first_passage.ipynb), or inspect the [baseline](reports/baseline/estimates.json) and [high-barrier](reports/high-barrier/estimates.json) results.
 
 ## Main results
 
