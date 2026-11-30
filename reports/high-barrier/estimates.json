@@ -1,0 +1,103 @@
+{
+  "design": {
+    "window": 1.0,
+    "barrier": 2.5,
+    "horizon": 8.0,
+    "step": 0.0025,
+    "strides": [
+      1,
+      5,
+      20
+    ],
+    "paths": 5000,
+    "seed": 2026,
+    "batch_size": 64
+  },
+  "deadline": 1.0,
+  "exact_zero_mass": 0.006209665325776132,
+  "exact_continuous_hit_by_window": 0.056236651060721565,
+  "all_grids_ordered": true,
+  "grids": [
+    {
+      "grid_step": 0.0025,
+      "observed": 1454,
+      "censored": 3546,
+      "hit_by_horizon": 0.2908,
+      "hit_by_horizon_wilson_95": [
+        0.2783767612098144,
+        0.30354444528399754
+      ],
+      "zero_mass": 0.0062,
+      "zero_mass_wilson_95": [
+        0.0043713883985244135,
+        0.008786794042414002
+      ],
+      "hit_by_deadline": 0.0508,
+      "restricted_mean": 6.745252499999999,
+      "restricted_mean_clt_95": [
+        6.680450652980122,
+        6.810054347019877
+      ],
+      "conditional_mean": 3.685187414030261,
+      "paired_earlier_on_finest": 0,
+      "paired_deadline_hit_gap": 0.0,
+      "paired_deadline_hit_gap_wilson_95": null
+    },
+    {
+      "grid_step": 0.0125,
+      "observed": 1325,
+      "censored": 3675,
+      "hit_by_horizon": 0.265,
+      "hit_by_horizon_wilson_95": [
+        0.25295086809726736,
+        0.2774099518169096
+      ],
+      "zero_mass": 0.0062,
+      "zero_mass_wilson_95": [
+        0.0043713883985244135,
+        0.008786794042414002
+      ],
+      "hit_by_deadline": 0.0464,
+      "restricted_mean": 6.8640875,
+      "restricted_mean_clt_95": [
+        6.8017053348472025,
+        6.926469665152798
+      ],
+      "conditional_mean": 3.7135377358490564,
+      "paired_earlier_on_finest": 1124,
+      "paired_deadline_hit_gap": 0.0044,
+      "paired_deadline_hit_gap_wilson_95": [
+        0.002907564752999219,
+        0.006653381414941403
+      ]
+    },
+    {
+      "grid_step": 0.05,
+      "observed": 1114,
+      "censored": 3886,
+      "hit_by_horizon": 0.2228,
+      "hit_by_horizon_wilson_95": [
+        0.2114810821104095,
+        0.23454453184793023
+      ],
+      "zero_mass": 0.0062,
+      "zero_mass_wilson_95": [
+        0.0043713883985244135,
+        0.008786794042414002
+      ],
+      "hit_by_deadline": 0.0404,
+      "restricted_mean": 7.056170000000002,
+      "restricted_mean_clt_95": [
+        6.99806184792801,
+        7.114278152071993
+      ],
+      "conditional_mean": 3.763779174147217,
+      "paired_earlier_on_finest": 1355,
+      "paired_deadline_hit_gap": 0.0104,
+      "paired_deadline_hit_gap_wilson_95": [
+        0.007939964636342375,
+        0.013611769108257562
+      ]
+    }
+  ]
+}

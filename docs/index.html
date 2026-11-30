@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Винеровский процесс · Андрей Чернов</title>
+<style>
+:root{color-scheme:light;--paper:#f3f1ea;--white:#fffdf8;--ink:#182f2c;--muted:#526963;--line:#dbdfd5;--side:#142e2a;--green:#16765e;--blue:#275dac;--amber:#a85724;--soft:#e6eee7;--serif:Georgia,'Times New Roman',serif;--sans:'Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans)}
+button,input,select{font:inherit}
+button,select{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #b06537;outline-offset:4px}
+[hidden]{display:none!important}
+.shell{display:grid;grid-template-columns:225px minmax(0,1fr);min-height:100vh}
+.sidebar{background:var(--side);color:#ecf1e9;padding:31px 18px 20px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.brand{padding:0 11px 27px;border-bottom:1px solid #36504a;margin-bottom:23px}
+.brand strong{display:block;font:normal 25px/1.12 var(--serif);letter-spacing:-.035em}
+.brand small,.credit{color:#b6cbbf;font-size:12px}
+.brand small{display:block;margin-top:10px}
+.nav{display:grid;gap:5px}
+.nav button{color:#d9e6dc;background:none;text-align:left;border:1px solid transparent;border-radius:9px;padding:9px 10px}
+.nav button:hover{background:#25463e}
+.nav button[aria-selected=true]{background:#dceade;color:#18392f;font-weight:650}
+.nav .num{font-variant-numeric:tabular-nums;font-size:11px;margin-right:10px;opacity:.68}
+.credit{margin:auto 11px 0;padding-top:25px}
+.work{min-width:0;width:min(100%,1540px);margin-inline:auto;padding:19px 32px 24px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:13px}
+.head p{margin:0;color:var(--muted);font-size:13px}
+.btn{border:1px solid #bccac0;background:var(--white);color:var(--ink);border-radius:8px;padding:6px 12px;font-size:13px;font-weight:650;white-space:nowrap}
+.btn:hover{background:#e8efe5}
+.btn.primary{background:#185d49;border-color:#185d49;color:white;padding:9px 15px}
+.btn.primary:hover{background:#124938}
+.btn:disabled{cursor:default;opacity:.5}
+.settings{display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px 19px;padding:12px 15px;background:var(--white);border:1px solid var(--line);border-radius:12px;margin-bottom:20px}
+.settings label,.field{display:grid;gap:4px;font-size:12px;color:var(--muted);font-weight:600}
+.settings select,.settings input[type=number],.field select{min-height:33px;padding:4px 7px;border:1px solid #c8d2c7;background:#fafbf5;color:var(--ink);border-radius:6px}
+.settings input[type=number]{width:85px}
+.settings label.threshold{min-width:150px}
+input[type=range]{accent-color:var(--green);width:100%;min-width:92px;margin:0}
+.settings input[type=range]{height:33px}
+.settings .ratio{margin-left:auto;align-self:center;padding-left:14px;border-left:1px solid var(--line);line-height:1.2}
+.ratio strong{display:block;color:#1b5b47;font:normal 25px/1.2 var(--serif)}
+.ratio small{color:var(--muted);font-size:11px}
+.view{outline:none;min-width:0}
+.heading{margin:0 0 13px}
+.heading h1,.hero h1{font:normal clamp(30px,4vw,49px)/1.04 var(--serif);letter-spacing:-.045em;margin:0 0 7px}
+.heading p,.panel p,.hero p,.note{margin:0;color:var(--muted)}
+.heading p{max-width:83ch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid.asym{grid-template-columns:minmax(0,1.55fr) minmax(260px,1fr)}
+.stack{display:grid;gap:12px;align-content:start}
+.panel,.hero,.summary{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:13px 15px;min-width:0}
+.panel h2,.summary h2{font:normal 21px/1.15 var(--serif);letter-spacing:-.02em;margin:0 0 6px}
+.panel h3{font-size:14px;margin:8px 0 4px}
+.panel p,.note{font-size:13px}
+.hero{padding:28px;background:#e5ece0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:23px;margin-bottom:12px}
+.hero h1{max-width:12ch;font-size:clamp(37px,5.4vw,72px);line-height:.97}
+.hero p{max-width:37ch;margin:14px 0 17px;font-size:15px}
+.hero .panel{background:#fcfcf3}
+.formula{font:normal 1.18em/1.4 var(--serif);color:#1c5d49;white-space:nowrap}
+.formula.big{font-size:24px}
+.callout{border-left:3px solid #3e8c72;padding:7px 10px;background:#eaf1e9;border-radius:0 7px 7px 0;color:#2c5247;font-size:13px;margin-top:8px}
+.controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 8px}
+.controls .range{display:flex;align-items:center;gap:9px;flex:1;min-width:155px;color:var(--muted);font-size:13px;white-space:nowrap}
+.controls .range output{min-width:34px;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.controls .field{display:flex;align-items:center;gap:7px}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:0 0 11px}
+.stats.event-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stat{min-width:0;border:1px solid var(--line);border-radius:9px;background:var(--white);padding:8px 10px}
+.stat small{display:block;color:var(--muted);font-size:11px}
+.stat strong{display:block;font:normal clamp(17px,2.2vw,27px)/1.2 var(--serif);color:var(--ink);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.stat .sub{font-size:10px}
+.chart{display:block;width:100%;height:215px}
+.chart.small{height:141px}
+.chart.tall{height:265px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 13px;margin:3px 0 0;color:var(--muted);font-size:11px}
+.legend span::before{content:"";display:inline-block;width:12px;height:3px;background:var(--key);vertical-align:middle;margin-right:5px;border-radius:2px}
+.chart-label{display:block;color:var(--muted);font-size:11px;font-weight:650}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);margin-top:14px;padding-top:10px}
+.footer span,.status{color:var(--muted);font-size:12px}
+.status{min-height:20px;margin:0 0 6px}
+.tabular{font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:6px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-size:11px}
+details{margin-top:8px;color:var(--muted);font-size:13px}
+summary{cursor:pointer;color:var(--ink);font-weight:600}
+details p{margin-top:6px!important}
+.math-lines{display:grid;gap:8px;margin:8px 0}
+.proof{background:var(--white);border:1px solid var(--line);border-radius:9px;padding:9px 12px}
+.proof[open]{padding-bottom:12px}
+.proof p{max-width:102ch}
+.proof .equation{display:block;width:fit-content;max-width:100%;overflow-x:auto;margin:7px 0;padding:5px 9px;background:#eef3e9;color:#184d40;font:18px/1.35 var(--serif)}
+.chart.running{height:154px}
+.code-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.code-grid pre{margin:9px 0 0;padding:11px 13px;background:#17332d;color:#edf4eb;border-radius:8px;overflow-x:auto;font:13px/1.55 Consolas,"Courier New",monospace;tab-size:4}
+.code-grid code{font:inherit}
+.takeaways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.takeaways .panel{border-top:3px solid var(--green)}
+.takeaways .panel:nth-child(2){border-top-color:var(--blue)}
+.takeaways .panel:nth-child(3){border-top-color:var(--amber)}
+.conclusion-table{margin-top:12px}
+.conclusion-table table{margin-top:8px}
+.conclusion-table th:last-child,.conclusion-table td:last-child{text-align:left}
+.conclusion-table th:nth-child(2),.conclusion-table td:nth-child(2){text-align:left;white-space:nowrap}
+@media(max-width:650px){.takeaways{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:740px){.code-grid{grid-template-columns:minmax(0,1fr)}}
+.sample-controls{padding:9px 12px;margin-bottom:10px;border:1px solid var(--line);border-radius:9px;background:var(--white)}
+.sample-controls .controls{margin:0}
+.sample-controls output{min-width:82px!important}
+@media(max-width:1080px){.shell{grid-template-columns:186px minmax(0,1fr)}.sidebar{padding-inline:11px}.work{padding:14px 17px 19px}.settings{gap:8px 11px}.settings .ratio{margin-left:0}.chart{height:192px}.chart.tall{height:224px}}
+@media(max-width:800px){.shell{display:block}.sidebar{height:auto;position:static;padding:12px 15px}.brand{margin:0;padding:0 0 8px;border:0}.brand strong{font-size:21px}.brand small,.credit{display:none}.nav{display:flex;gap:3px;overflow-x:auto}.nav button{flex:none;padding:6px 8px;font-size:12px}.nav .num{margin-right:5px}.hero{padding:18px;gap:12px}.grid.asym{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.work{padding-inline:10px}.grid,.grid.asym,.hero{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.settings .ratio{padding-left:0;border:0}.hero h1{max-width:14ch}.chart{height:196px}.head p{font-size:11px}.nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}.nav button{white-space:normal}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.settings>*{min-width:0}
+.controls .range input[type=range]{width:0;flex:1 1 5rem;min-width:0}
+@media(max-width:380px){.panel,.hero{padding-inline:11px}.grid table{font-size:11px}.grid th,.grid td{padding-inline:3px}.proof{padding-inline:8px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" aria-label="Навигация по докладу">
+  <div class="brand"><strong>Винеровский<br>процесс</strong><small>Стохастическое моделирование</small></div>
+  <div class="nav" role="tablist" aria-label="Разделы" aria-orientation="vertical">
+    <button type="button" role="tab" id="tab-overview" aria-controls="overview" aria-selected="true"><span class="num">01</span>Задача</button>
+    <button type="button" role="tab" id="tab-steps" aria-controls="steps" aria-selected="false" tabindex="-1"><span class="num">02</span>От шагов к W</button>
+    <button type="button" role="tab" id="tab-window" aria-controls="window" aria-selected="false" tabindex="-1"><span class="num">03</span>Скользящее окно</button>
+    <button type="button" role="tab" id="tab-depend" aria-controls="depend" aria-selected="false" tabindex="-1"><span class="num">04</span>Связь соседних окон</button>
+    <button type="button" role="tab" id="tab-results" aria-controls="results" aria-selected="false" tabindex="-1"><span class="num">05</span>Время превышения</button>
+    <button type="button" role="tab" id="tab-grid" aria-controls="grid" aria-selected="false" tabindex="-1"><span class="num">06</span>Точность сетки</button>
+    <button type="button" role="tab" id="tab-implementation" aria-controls="implementation" aria-selected="false" tabindex="-1"><span class="num">07</span>Реализация</button>
+    <button type="button" role="tab" id="tab-conclusion" aria-controls="conclusion" aria-selected="false" tabindex="-1"><span class="num">08</span>Итоги</button>
+  </div>
+  <p class="credit">Андрей Чернов</p>
+</aside>
+<main class="work">
+  <header class="head"><p>Андрей Чернов · Стохастическое моделирование</p><button type="button" class="btn" id="reset">Сбросить параметры</button></header>
+  <form class="settings" aria-label="Общие параметры моделирования" onsubmit="return false">
+    <label class="threshold"><span>Длина окна L <output id="length-out" for="length">1,00</output></span><input id="length" type="range" min="0.25" max="4" step="0.05" value="1"></label>
+    <label class="threshold"><span>Порог b <output id="b-out">1,50</output></span><input id="barrier" type="range" min="0" max="3" step="0.05" value="1.5"></label>
+    <label>Траекторий n<select id="count"><option>250</option><option>500</option><option selected>1000</option><option>2000</option></select></label>
+    <label>Доверие<select id="confidence"><option value=".9">90%</option><option value=".95" selected>95%</option><option value=".99">99%</option></select></label>
+    <label>Seed<input id="seed" type="number" min="1" max="999999" step="1" value="2026"></label>
+    <label>Скорость<select id="speed"><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+    <div class="ratio"><strong id="ratio"></strong><small>b / √L · порог в стандартных отклонениях</small></div>
+  </form>
+
+  <section class="view" id="overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
+    <div class="hero">
+      <div><h1>Приращения винеровского процесса</h1><p>Как из случайных шагов получается траектория и сколько приходится ждать первого большого прироста за окно?</p><button type="button" class="btn primary" data-go="steps">Посмотреть, как строится W →</button></div>
+      <div class="panel"><h2>Одна траектория, два взгляда</h2><span class="chart-label">W · накопленный уровень</span><canvas id="intro-w" class="chart small" role="img" aria-label="Пример траектории W"></canvas><span class="chart-label">X · прирост за окно</span><canvas id="intro-x" class="chart small" role="img" aria-label="Прирост X на той же траектории"></canvas></div>
+    </div>
+    <article class="panel"><h2>Уровень и прирост</h2><p><span class="formula">W<sub>t</sub></span> показывает, где мы сейчас относительно старта. <span class="formula">X<sub>t</sub> = W<sub>t+L</sub> − W<sub>t</sub></span> показывает, на сколько изменился уровень за окно длины L. В работе мы строим X и оцениваем время τ первого превышения порога b.</p></article>
+    <details class="proof"><summary>Формальная постановка задачи</summary><p>Пусть W — стандартный винеровский процесс, L &gt; 0 и b ≥ 0. Интересующее нас время отсчитывается от начала движения до левого края первого окна с превышением.</p><span class="equation">X<sub>t</sub> = W<sub>t+L</sub> − W<sub>t</sub>, &nbsp; τ<sub>b</sub> = inf {t ≥ 0 : X<sub>t</sub> &gt; b}.</span><p>Если множество пусто, его инфимум полагают равным +∞. Ниже получим, что для любого конечного b превышение происходит почти наверное.</p></details>
+  </section>
+
+  <section class="view" id="steps" role="tabpanel" aria-labelledby="tab-steps" tabindex="0" hidden>
+    <header class="heading"><h1>Из случайных шагов получается W</h1><p>Стартуем из нуля и прибавляем независимые нормальные числа. Если шаг по времени равен h, дисперсия одного изменения равна h, а стандартное отклонение равно √h.</p></header>
+    <div class="grid asym">
+      <article class="panel">
+        <div class="controls"><label class="field">Сетка на [0; 1]<select id="resolution"><option value="40">10 шагов по 0,1</option><option value="20">20 шагов по 0,05</option><option value="4" selected>100 шагов по 0,01</option><option value="1">400 шагов по 0,0025</option></select></label><button type="button" class="btn" id="steps-play">Построить по шагам</button><button type="button" class="btn" id="new-path">Другая траектория</button></div>
+        <h2>Сумма шагов вдоль одной траектории</h2><canvas id="steps-chart" class="chart tall" role="img" aria-label="Грубая и мелкая сетки одной траектории"></canvas>
+        <div class="legend"><span style="--key:#b1c0b4">Мелкая сетка</span><span style="--key:var(--green)">Выбранные точки и ломаная</span></div>
+        <p id="step-read" class="callout tabular"></p>
+      </article>
+      <div class="stack">
+        <article class="panel"><h2>Почему разброс растёт</h2><p>Сумма k независимых шагов имеет дисперсию kh. Это просто время, прошедшее от начала.</p><div id="step-equations" class="math-lines"></div><p>В момент 1 разброс по всем траекториям одинаков для обеих сеток. На графике мы берём точки одной траектории, поэтому и значение в момент 1 совпадает точно.</p></article>
+        <article class="panel"><h2>Что происходит при h → 0</h2><p>Движение W в модели непрерывно. Мы вычисляем его в узлах сетки и соединяем соседние узлы отрезками. Когда узлы одной траектории становятся ближе, ломаная всё точнее повторяет её форму.</p></article>
+      </div>
+    </div>
+    <details class="proof"><summary>Определение W и доказательство для сетки</summary>
+      <p>Стандартный винеровский процесс стартует с W<sub>0</sub> = 0, имеет почти наверное непрерывные траектории и независимые приращения на непересекающихся интервалах. Для 0 ≤ s &lt; t выполняется W<sub>t</sub> − W<sub>s</sub> ∼ 𝒩(0, t − s). Второй параметр здесь — дисперсия.</p>
+      <span class="equation">Z<sub>i</sub> независимо ∼ 𝒩(0,1), &nbsp; ΔW<sub>i</sub> = √h Z<sub>i</sub> ∼ 𝒩(0,h), &nbsp; W<sub>kh</sub> = ∑<sub>i=1</sub><sup>k</sup> ΔW<sub>i</sub>.</span>
+      <span class="equation">Var(W<sub>kh</sub>) = ∑<sub>i=1</sub><sup>k</sup> Var(ΔW<sub>i</sub>) = kh, &nbsp; W<sub>kh</sub> ∼ 𝒩(0,kh).</span>
+      <p>Независимость и нормальные законы приращений дают точный совместный закон W в узлах. Для ломаной W<sup>(h)</sup> через узлы одной траектории каждая точка между узлами — выпуклая комбинация соседних значений. Поэтому на конечном отрезке максимальная ошибка ограничена модулем непрерывности ω<sub>W</sub>(h) = sup<sub>|t−s|≤h</sub>|W<sub>t</sub>−W<sub>s</sub>|. Он стремится к нулю почти наверное благодаря равномерной непрерывности на компактном отрезке.</p>
+    </details>
+  </section>
+
+  <section class="view" id="window" role="tabpanel" aria-labelledby="tab-window" tabindex="0" hidden>
+    <header class="heading"><h1>Окно превращает W в X</h1><p>Сдвинь окно. Разность высот зелёной линии на его концах становится одной точкой на синей линии.</p></header>
+    <div class="grid asym">
+      <div class="stack">
+        <article class="panel"><div class="controls"><button type="button" class="btn" id="window-play">Двигать окно</button><button type="button" class="btn" id="window-new-path">Новая траектория</button><label class="range">Начало t <input id="window-time" type="range" min="0" max="6" step="0.0025" value="2"><output id="window-out"></output></label></div><span class="chart-label">W · накопленный уровень</span><canvas id="window-w" class="chart small" role="img" aria-label="Траектория W с выделенным скользящим окном"></canvas><span class="chart-label">X · прирост за окно</span><canvas id="window-x" class="chart small" role="img" aria-label="Траектория X с текущим значением и порогом"></canvas><p class="callout tabular" id="window-read"></p></article>
+      </div>
+      <div class="stack">
+        <article class="panel"><div class="controls"><label class="field">Ансамбль<select id="ensemble-kind"><option value="X">X · приращения</option><option value="W">W · уровни</option></select></label></div><h2 id="ensemble-heading"></h2><canvas id="ensemble" class="chart" role="img" aria-label="Ансамбль траекторий и полосы стандартного отклонения"></canvas><p id="ensemble-read"></p></article>
+        <article class="panel"><h2>Длина L задаёт разброс</h2><p>В любом окне суммарная дисперсия шагов равна L. Прирост симметричен вокруг 0, его стандартное отклонение равно √L. У самого W дисперсия растёт вместе с t.</p></article>
+      </div>
+    </div>
+    <details class="proof"><summary>Почему X центрирован и какой у него разброс</summary>
+      <p>В непрерывной модели закон следует из определения приращений W. На сетке с L = mh оба конца окна находятся в узлах, а разность равна сумме m независимых шагов. При фиксированном L изменение h меняет число слагаемых, но сохраняет итоговую дисперсию.</p>
+      <span class="equation">X<sub>t</sub> ∼ 𝒩(0,L), &nbsp; X<sub>kh</sub> = ∑<sub>j=1</sub><sup>m</sup> ΔW<sub>k+j</sub>, &nbsp; Var(X<sub>kh</sub>) = mh = L.</span>
+      <span class="equation">P(|X<sub>t</sub>| ≤ √L) = Φ(1) − Φ(−1) ≈ 0,6827, &nbsp; c = (b − E[X<sub>t</sub>]) / SD(X<sub>t</sub>) = b/√L.</span>
+      <p>Φ обозначает функцию распределения стандартной нормальной величины. Центр равен нулю, поэтому закон прироста симметричен.</p>
+      <span class="equation">W̃<sub>u</sub> = W<sub>Lu</sub>/√L, &nbsp; X<sub>Lu</sub>/√L = W̃<sub>u+1</sub> − W̃<sub>u</sub>, &nbsp; τ<sub>b</sub>(L)/L ≡<sub>распр.</sub> τ<sub>c</sub>(1).</span>
+      <p>W̃ снова винеровский процесс. Деление на √L возвращает дисперсию каждого приращения к длине нового интервала, а непрерывность и независимость сохраняются. Поэтому закон времени в единицах окна определяется нормированным порогом c.</p>
+    </details>
+  </section>
+
+  <section class="view" id="depend" role="tabpanel" aria-labelledby="tab-depend" tabindex="0" hidden>
+    <header class="heading"><h1>Почему соседние окна похожи</h1><p>Если два окна перекрываются, в оба прироста входит один и тот же кусок траектории W.</p></header>
+    <div class="grid">
+      <article class="panel"><div class="controls"><label class="range">Сдвиг s <input id="lag" type="range" min="0" max="1.5" step=".01" value=".25"><output id="lag-out"></output></label></div><h2>Два окна на оси времени</h2><canvas id="overlap" class="chart" role="img" aria-label="Два интервала и их пересечение"></canvas><p class="callout" id="overlap-read"></p></article>
+      <article class="panel"><h2>Ковариация равна общему куску</h2><canvas id="covariance" class="chart" role="img" aria-label="Ковариация равна L минус сдвиг до нуля"></canvas><p>Общий кусок имеет дисперсию, равную своей длине. При сдвиге от L окна уже не перекрываются, и их приросты независимы.</p></article>
+    </div>
+    <article class="panel" style="margin-top:12px"><h2>Что это даёт для времени ожидания</h2><p>Каждые L единиц времени можно взять новое неперекрывающееся окно. Чтобы всё ещё ждать превышения, надо провалить в том числе все эти независимые попытки. Если шанс успеха одной попытки равен p, шанс провалить k таких попыток равен (1 − p)<sup>k</sup>. Это верхняя граница для вероятности долго ждать.</p><details><summary>Почему в докладе сравнивают хвосты X и W</summary><p>Хвост — это вероятность всё ещё ждать к моменту t. У X каждая новая независимая попытка оценивает прирост с левого края своего окна. У W порог сравнивается с накопленным уровнем. Если W в −8, до уровня +1 ему нужно подняться на 9. Для X с порогом +1 достаточно, например, подъёма с −8 до −6,7 за одно окно.</p></details></article>
+    <details class="proof"><summary>Вывод ковариации и оценка вероятности долгого ожидания</summary>
+      <p>При 0 ≤ s ≤ L распишем X<sub>t</sub> = A + B и X<sub>t+s</sub> = B + C. Здесь A, B, C — приращения W на трёх последовательных интервалах длины s, L − s, s. Они независимы, поэтому остаётся только дисперсия B.</p>
+      <span class="equation">Cov(X<sub>t</sub>,X<sub>t+s</sub>) = (L − |s|)<sub>+</sub>, &nbsp; Corr(X<sub>t</sub>,X<sub>t+s</sub>) = (1 − |s|/L)<sub>+</sub>.</span>
+      <p>Здесь (x)<sub>+</sub> = max(x,0). При |s| ≥ L окна неперекрывающиеся. Любой конечный набор X совместно гауссовский, его средние и ковариации инвариантны к общему сдвигу времени. Поэтому X стационарен.</p>
+      <span class="equation">P(τ &gt; kL) ≤ P(X<sub>0</sub> ≤ b, X<sub>L</sub> ≤ b, …, X<sub>kL</sub> ≤ b) = Φ(c)<sup>k+1</sup>.</span>
+      <p>При конечном b значение Φ(c) меньше 1, поэтому хвост убывает как минимум геометрически в точках kL. Например, E[τ] = ∫<sub>0</sub><sup>∞</sup> P(τ &gt; t) dt ≤ L ∑<sub>k≥0</sub> Φ(c)<sup>k+1</sup> &lt; ∞. Аналогично конечны все положительные моменты.</p>
+    </details>
+  </section>
+
+  <section class="view" id="results" role="tabpanel" aria-labelledby="tab-results" tabindex="0" hidden>
+    <header class="heading"><h1>Когда впервые превышен порог</h1><p>Каждая траектория даёт одно время τ. Если уже первое окно [0; L] выше b, время ожидания равно нулю.</p></header>
+    <div class="sample-controls"><div class="controls">
+      <button type="button" class="btn primary" id="results-play">Накопить выборку</button>
+      <button type="button" class="btn" id="results-start">Сначала</button>
+      <button type="button" class="btn" id="results-next">Одна траектория</button>
+      <label class="range">Наблюдения <input id="sample-count" type="range" min="0" max="1000" step="1" value="1000"><output id="sample-out"></output></label>
+    </div></div>
+    <div class="stats" id="result-stats" aria-live="polite"></div>
+    <div class="stats event-stats" id="event-stats" aria-label="Оценки пересечений до горизонта"></div>
+    <div class="status" id="result-status" role="status"></div>
+    <div class="grid">
+      <article class="panel">
+        <h2>Гистограмма τ</h2>
+        <label class="field">Режим <select id="hist-mode"><option value="conditional" selected>Успели до T</option><option value="all">Доли от всей выборки</option></select></label>
+        <p id="hist-note"></p>
+        <canvas id="histogram" class="chart" role="img" aria-label="Гистограмма времени первого превышения"></canvas>
+        <div class="legend"><span style="--key:var(--amber)">Атом в нуле</span><span style="--key:var(--blue)">Положительные времена</span><span style="--key:var(--green)" id="mean-key">Среднее</span></div>
+      </article>
+      <article class="panel"><h2>Эмпирическая функция распределения</h2><p>Доля траекторий, которые уже успели превысить порог к сроку t.</p><canvas id="ecdf" class="chart" role="img" aria-label="Эмпирическая функция распределения времени превышения"></canvas><div class="controls"><label class="range">Срок t <input id="deadline" type="range" min="0" max="40" step=".05" value="1"><output id="deadline-out"></output></label></div><p id="cdf-read" class="callout"></p></article>
+    </div>
+    <article class="panel" style="margin-top:10px"><h2>Как меняется среднее до T по мере накопления выборки</h2><canvas id="running" class="chart running" role="img" aria-label="Бегущее среднее и точечные доверительные интервалы"></canvas><div class="legend"><span style="--key:var(--blue)">Среднее min(τₕ, T) первых k траекторий</span><span style="--key:var(--green)">Точечный доверительный интервал</span></div></article>
+    <p class="note" id="zero-note" style="margin-top:8px"></p>
+    <details class="proof"><summary>Вывод атома в нуле, ЭФР и оценок</summary>
+      <p>При X<sub>0</sub> &gt; b непрерывность даёт целый интервал положительных t с превышением, поэтому его нижняя грань равна 0. При X<sub>0</sub> &lt; b первые моменты остаются ниже уровня. Равенство имеет вероятность 0, потому что X<sub>0</sub> = W<sub>L</sub> имеет плотность.</p>
+      <span class="equation">P(τ = 0) = P(X<sub>0</sub> &gt; b) = 1 − Φ(c).</span>
+      <span class="equation">τ<sub>h</sub> = h · min {k ≥ 0 : X<sub>kh</sub> &gt; b}, &nbsp; F̂<sub>k</sub>(t) = (1/k) ∑<sub>i=1</sub><sup>k</sup> 𝟙{τ<sub>h,i</sub> ≤ t}.</span>
+      <span class="equation">H<sub>j</sub> = (1/k) ∑<sub>i=1</sub><sup>k</sup> 𝟙{τ<sub>h,i</sub> ∈ I<sub>j</sub>}, &nbsp; H<sub>0</sub> = F̂<sub>k</sub>(0).</span>
+      <p>H<sub>j</sub> — высота столбика для положительного интервала I<sub>j</sub>, H<sub>0</sub> — отдельная доля нулей.</p>
+      <span class="equation">Y<sub>i</sub> = min(τ<sub>h,i</sub>, T), &nbsp; τ̄<sub>k</sub> = (1/k) ∑ Y<sub>i</sub>, &nbsp; s² = ∑(Y<sub>i</sub> − τ̄<sub>k</sub>)²/(k−1), &nbsp; ДИ: τ̄<sub>k</sub> ± z<sub>(1+β)/2</sub> · s/√k.</span>
+      <p>β — уровень доверия. Интервал опирается на ЦПТ для независимых траекторий и конечную дисперсию. При малом k приближение может быть грубым. График показывает интервал для каждого k отдельно. Вкладка «Точность сетки» показывает погрешность дискретизации отдельно от выборочного разброса.</p>
+      <p>Траектория, где к горизонту T события не было, даёт информацию τ<sub>h</sub> &gt; T. Такая траектория входит в знаменатель ЭФР для t ≤ T. Для оценки среднего до T и его дисперсии каждая такая траектория даёт значение T. Полное среднее E[τₕ] зависит также от неизвестного хвоста за T.</p>
+      <p>Обозначим через A событие {τ<sub>h</sub> ≤ T}, через m — число траекторий, где оно произошло, а через k — число показанных траекторий.</p>
+      <span class="equation">P̂(A) = m/k, &nbsp; P̂(τ<sub>h</sub> ∈ I<sub>j</sub> | A) = count(τ<sub>h</sub> ∈ I<sub>j</sub>, A)/m, &nbsp; Ê[τ<sub>h</sub> | A] = (1/m) ∑<sub>i:τₕ,ᵢ≤T</sub> τ<sub>h,i</sub>.</span>
+      <p>В условной гистограмме и среднем учитываем все успевшие траектории, включая τ<sub>h</sub> = 0. При m = 0 условные оценки недоступны.</p>
+    </details>
+    <details id="tail-detail" class="proof"><summary>Хвосты X и W · сколько траекторий ещё ждут</summary><p>Синяя линия показывает сеточную оценку P(τₕ > t) до горизонта T. По принципу отражения для b &gt; 0 и t &gt; 0 вероятность того, что максимум W до t достиг b, равна 2P(W<sub>t</sub> ≥ b). После первого попадания в b отражение остатка траектории относительно b сохраняет её закон и сопоставляет пути, закончившиеся ниже b, с путями, закончившимися выше.</p><span class="equation">P(T<sub>b</sub><sup>W</sup> &gt; t) = 2Φ(b/√t) − 1, &nbsp; P(τ<sub>h</sub> &gt; t) = 1 − F<sub>h</sub>(t).</span><p>При t → ∞ зелёная вероятность убывает как b√(2/π)/√t. Интеграл такого хвоста расходится, поэтому у времени достижения b самим W бесконечное среднее. Для непрерывного τ оценка через независимые окна даёт конечное среднее.</p><canvas id="tail" class="chart" role="img" aria-label="Вероятность всё ещё ждать превышения у X и W"></canvas><div class="legend"><span style="--key:var(--blue)">X · по выборке</span><span style="--key:var(--green)">W · теория</span></div></details>
+  </section>
+
+  <section class="view" id="grid" role="tabpanel" aria-labelledby="tab-grid" tabindex="0" hidden>
+    <header class="heading"><h1>Что меняется при сгущении сетки</h1><p>Распределение прироста между концами окна одинаково для обеих сеток. Между редкими точками может спрятаться короткое превышение порога.</p></header>
+    <div class="grid asym">
+      <article class="panel"><div class="controls"><button type="button" class="btn" id="find-cross">Найти пример пропуска</button><label class="field"><input type="checkbox" id="focus-cross"> Приблизить пересечение</label></div><h2>Одна траектория на двух сетках</h2><canvas id="compare" class="chart tall" role="img" aria-label="Первое превышение на грубой и мелкой сетках"></canvas><div class="legend"><span style="--key:var(--blue)">Мелкая сетка</span><span style="--key:var(--amber)">Узлы грубой сетки</span></div><p class="callout" id="compare-read"></p></article>
+      <article class="panel"><h2>Проверка на всей выборке</h2><p>Для всех трёх шагов используются одни и те же траектории. Смотрим, как меняются среднее до горизонта и доля превышений к t = L.</p><div class="status" id="grid-status"></div><table><thead><tr><th>Шаг h</th><th>Среднее до T</th><th>Успели к L</th><th>Без события</th></tr></thead><tbody id="grid-rows"></tbody></table><p class="note" style="margin-top:8px">Среднее до T использует min(τₕ, T). Цензурированные траектории вносят T.</p></article>
+    </div>
+    <details class="proof"><summary>Почему мелкая сетка находит событие раньше</summary><p>Пусть крупный шаг H кратен мелкому h. Каждый узел крупной сетки есть в мелкой, поэтому первое обнаруженное превышение на мелкой сетке происходит раньше или одновременно.</p><span class="equation">τ ≤ τ<sub>h</sub> ≤ τ<sub>H</sub>.</span><p>Для каждого ε &gt; 0 при конечном τ найдётся точка со строгим превышением до τ + ε. По непрерывности вокруг неё есть открытый интервал превышения, который достаточно мелкая сетка обязательно заденет. Поэтому при h → 0 величина τ<sub>h</sub> стремится к τ. При τ = 0 из стартового превышения обе сетки сразу записывают ноль.</p></details>
+  </section>
+  <section class="view" id="implementation" role="tabpanel" aria-labelledby="tab-implementation" tabindex="0" hidden>
+    <header class="heading"><h1>Как смоделировать это в Python</h1><p>Блоки можно выполнить по порядку в ноутбуке с NumPy. Параметры примера заданы в коде.</p></header>
+    <div class="code-grid">
+      <article class="panel">
+        <h2>1. Строим W из маленьких шагов</h2>
+        <p>В <code>normal</code> передаём стандартное отклонение √h. Накопительная сумма даёт уровни W, начиная с нуля.</p>
+        <pre tabindex="0"><code>import numpy as np
+
+def wiener_grid(n_steps, h, rng):
+    dW = rng.normal(0, np.sqrt(h), size=n_steps)
+    return np.r_[0.0, np.cumsum(dW)]</code></pre>
+      </article>
+      <article class="panel">
+        <h2>2. Получаем прирост за окно</h2>
+        <p><code>m = L/h</code> — целое число шагов в окне. Два среза ставят рядом правые и левые края всех окон.</p>
+        <pre tabindex="0"><code>def window_increments(W, m):
+    return W[m:] - W[:-m]</code></pre>
+      </article>
+      <article class="panel">
+        <h2>3. Ищем первое превышение</h2>
+        <p>Берём первый индекс, где X выше b. Если подходит первое окно, индекс равен 0. Метка <code>np.inf</code> означает, что до конца наблюдения превышения не увидели.</p>
+        <pre tabindex="0"><code>def first_exceedance(X, b, h):
+    hits = np.flatnonzero(X &gt; b)
+    return hits[0] * h if hits.size else np.inf</code></pre>
+      </article>
+      <article class="panel">
+        <h2>Собираем выборку τ и читаем ЭФР</h2>
+        <p>В примере L и T кратны h. Строим W до T + L, чтобы хватило точек для окна, которое начинается в T. Доля времён ≤ 1 даёт ЭФР в точке t = 1.</p>
+        <pre tabindex="0"><code>rng = np.random.default_rng(2026)
+L, b, h, T = 1.0, 1.5, 0.0025, 40.0
+m = round(L / h)
+n_steps = round(T / h) + m
+
+sample = []
+for _ in range(1000):
+    W = wiener_grid(n_steps, h, rng)
+    X = window_increments(W, m)
+    sample.append(first_exceedance(X, b, h))
+
+F_at_1 = np.mean(np.asarray(sample) &lt;= 1)</code></pre>
+      </article>
+    </div>
+  </section>
+  <section class="view" id="conclusion" role="tabpanel" aria-labelledby="tab-conclusion" tabindex="0" hidden>
+    <header class="heading"><h1>Итоги</h1><p>Что мы узнали о приросте за окно и времени его первого превышения.</p></header>
+    <div class="takeaways">
+      <article class="panel"><h2>Окно задаёт разброс</h2><p><span class="formula">X<sub>t</sub> ∼ 𝒩(0,L)</span> при любом t. Соседние окна связаны через общий участок траектории. При сдвиге на L их приращения становятся независимыми.</p></article>
+      <article class="panel"><h2>У τ есть атом в нуле</h2><p>Если первое окно уже выше порога, ждать не нужно. Вероятность такого старта равна <span class="formula">1 − Φ(b/√L)</span>. ЭФР показывает, какая доля успела превысить порог к каждому сроку.</p></article>
+      <article class="panel"><h2>Сетка влияет на время</h2><p>Грубая сетка может пропустить короткое превышение между узлами. На одной и той же траектории вложенная мелкая сетка находит событие раньше или одновременно.</p></article>
+    </div>
+    <article class="panel conclusion-table">
+      <h2>Оценки при текущих параметрах</h2>
+      <p class="tabular" id="conclusion-params"></p>
+      <div class="status" id="conclusion-status" role="status"></div>
+      <table aria-label="Итоговые оценки времени первого превышения">
+        <thead><tr><th scope="col">Величина</th><th scope="col">Оценка</th><th scope="col">Интервал или пояснение</th></tr></thead>
+        <tbody id="conclusion-rows"></tbody>
+      </table>
+      <div id="conclusion-grid" class="callout" hidden></div>
+    </article>
+  </section>
+  <footer class="footer"><button type="button" class="btn" id="prev">← Назад</button><span id="where"></span><button type="button" class="btn" id="next">Дальше →</button></footer>
+</main>
+</div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const color = {green:"#16765e",blue:"#275dac",amber:"#a85724",soft:"#b1c0b4",dark:"#28453e",line:"#e2e7de",sand:"#f4e4cf"};
+const fine = 0.0025;
+const strides = [20, 5, 1];
+const confidenceQuantiles = {0.9:1.644854,0.95:1.959964,0.99:2.575829};
+const tabButtons = [...document.querySelectorAll('[role="tab"]')];
+const totalDemoSteps = Math.round(10/fine);
+const demoLimit = 6;
+const decimals = (value, digits=2) => value.toLocaleString("ru-RU",{minimumFractionDigits:digits,maximumFractionDigits:digits});
+const percent = value => decimals(100*value,2)+"%";
+const signed = value => (value>=0?"+":"")+decimals(value,3);
+const number = value => value.toLocaleString("ru-RU");
+const fmtTime = value => Number.isFinite(value) ? decimals(value,4).replace(/0+$/,"").replace(/,$/,"") : "—";
+const settings = () => ({
+  L:Number($("length").value),
+  b:Number($("barrier").value),
+  n:Number($("count").value),
+  seed:Number($("seed").value)||2026,
+  confidence:Number($("confidence").value)
+});
+
+function randomNormal(seed) {
+  let state = seed | 0;
+  let spare;
+  function uniform() {
+    state = (state + 0x6D2B79F5) | 0;
+    let t = Math.imul(state ^ (state >>> 15), state | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  return () => {
+    if (spare !== undefined) {
+      const value = spare;
+      spare = undefined;
+      return value;
+    }
+    let u, v, squared;
+    do {
+      u = 2*uniform()-1;
+      v = 2*uniform()-1;
+      squared = u*u + v*v;
+    } while (squared === 0 || squared >= 1);
+    const scale = Math.sqrt(-2*Math.log(squared)/squared);
+    spare = v*scale;
+    return u*scale;
+  };
+}
+
+function path(seed, count=totalDemoSteps) {
+  const next = randomNormal(seed);
+  const w = new Float64Array(count+1);
+  const scale = Math.sqrt(fine);
+  for (let k=1;k<w.length;k++) w[k] = w[k-1] + scale*next();
+  return w;
+}
+
+function increment(w, k, m) {
+  return w[k+m]-w[k];
+}
+
+function normalRightTail(c) {
+  // Approximation of erfc, arranged to retain small right-tail probabilities.
+  const z = c/Math.SQRT2;
+  const t = 1/(1+0.3275911*z);
+  return 0.5*Math.exp(-z*z)*t*(0.254829592+t*(-0.284496736+t*(1.421413741+t*(-1.453152027+t*1.061405429))));
+}
+
+function chart(id, xmin, xmax, ymin, ymax, options={}) {
+  const canvas = $(id);
+  const rect = canvas.getBoundingClientRect();
+  const width = rect.width, height = rect.height;
+  if (!width || !height) return null;
+  const ratio = window.devicePixelRatio || 1;
+  const backingWidth = Math.round(width*ratio), backingHeight = Math.round(height*ratio);
+  if (canvas.width!==backingWidth) canvas.width=backingWidth;
+  if (canvas.height!==backingHeight) canvas.height=backingHeight;
+  const g = canvas.getContext("2d");
+  g.setTransform(ratio,0,0,ratio,0,0);
+  g.clearRect(0,0,width,height);
+  const left = options.noY ? 11 : 40, right = width-11, top = 9, bottom = height-24;
+  const x = value => left+(value-xmin)*(right-left)/(xmax-xmin);
+  const y = value => bottom-(value-ymin)*(bottom-top)/(ymax-ymin);
+  const drawX = options.xLabel || (value => fmtTime(value));
+  const drawY = options.yLabel || (value => fmtTime(value));
+  function segment(x1,y1,x2,y2,stroke,width=1,dash=[]) {
+    g.beginPath();g.strokeStyle=stroke;g.lineWidth=width;g.setLineDash(dash);
+    g.moveTo(x(x1),y(y1));g.lineTo(x(x2),y(y2));g.stroke();g.setLineDash([]);
+  }
+  function line(points,stroke,width=1,dash=[],step=false) {
+    g.beginPath();g.strokeStyle=stroke;g.lineWidth=width;g.setLineDash(dash);
+    points.forEach(([px,py],index) => {
+      if (index === 0) g.moveTo(x(px),y(py));
+      else {
+        if (step) g.lineTo(x(px),y(points[index-1][1]));
+        g.lineTo(x(px),y(py));
+      }
+    });
+    g.stroke();g.setLineDash([]);
+  }
+  function dot(px,py,fill,r=3) {
+    g.beginPath();g.fillStyle=fill;g.arc(x(px),y(py),r,0,2*Math.PI);g.fill();
+  }
+  function fill(x1,y1,x2,y2,shade) {
+    g.fillStyle=shade;
+    g.fillRect(x(x1),y(y2),x(x2)-x(x1),y(y1)-y(y2));
+  }
+  function label(px,py,value,fill=color.dark,placement) {
+    g.font=placement?"600 11px Segoe UI, sans-serif":"11px Segoe UI, sans-serif";
+    let tx=x(px), ty=y(py);
+    if (placement) {
+      const w=g.measureText(value).width;
+      const gap=placement.gap??7;
+      let edge=placement.side==="left"?tx-gap-w:tx+gap;
+      if (placement.side!=="left" && edge+w>right-3) edge=tx-gap-w;
+      tx=Math.max(left+4,Math.min(right-w-4,edge));
+      ty=Math.max(top+12,Math.min(bottom-5,ty+(placement.dy??0)));
+      g.fillStyle="rgba(255,253,248,0.94)";
+      g.fillRect(tx-3,ty-11,w+6,15);
+      g.textAlign="left";
+    } else {
+      g.textAlign="center";
+    }
+    g.fillStyle=fill;
+    g.fillText(value,tx,ty);
+  }
+  g.font="11px Segoe UI, sans-serif";g.fillStyle="#506962";
+  const yticks = options.yticks || Array.from({length:5},(_,i) => ymin+(ymax-ymin)*i/4);
+  if (!options.noY) for (const tick of yticks) {
+    segment(xmin,tick,xmax,tick,color.line);
+    g.textAlign="right";g.fillText(drawY(tick),left-5,y(tick)+3);
+  }
+  const xticks = options.xticks || Array.from({length:5},(_,i) => xmin+(xmax-xmin)*i/4);
+  for (const tick of xticks) {
+    segment(tick,ymin,tick,ymax,color.line);
+    g.textAlign="center";g.fillText(drawX(tick),x(tick),bottom+16);
+  }
+  segment(xmin,ymin,xmax,ymin,"#baccbf");
+  if (ymin<0 && ymax>0) segment(xmin,0,xmax,0,"#baccbf");
+  g.save();g.beginPath();g.rect(left-1,top-2,right-left+3,bottom-top+4);g.clip();
+  return {segment,line,dot,fill,label,done:()=>g.restore()};
+}
+
+function series(last, read, stride=1) {
+  const points = [];
+  for (let k=0;k<=last;k+=stride) points.push([k*fine,read(k)]);
+  if (last%stride) points.push([last*fine,read(last)]);
+  return points;
+}
+
+function symmetricLimit(points, minimum=0.5) {
+  let max = minimum;
+  for (const point of points) max = Math.max(max,Math.abs(point[1])*1.07);
+  return Math.ceil(max*2)/2;
+}
+
+function symmetricChart(id, limitX, samples, options={}) {
+  const y = symmetricLimit(samples,options.minimum || 0.5);
+  return chart(id,0,limitX,-y,y,{yticks:[-y,-y/2,0,y/2,y],...options});
+}
+
+const state = {
+  tab:"overview", pathNumber:0, comparisonNumber:0, demoKey:null, demo:null, ensemble:null,
+  animation:null, animationFrame:0, stepCount:null, windowProgress:null, sampleCount:null, dataset:null, job:null, runTimer:0
+};
+
+function demoPaths(params) {
+  const key = params.seed+":"+state.pathNumber;
+  if (key !== state.demoKey) {
+    state.demo = path(params.seed+101+7919*state.pathNumber);
+    state.ensemble = [state.demo,...Array.from({length:23},(_,i) => path(params.seed+941+6151*i+7919*state.pathNumber))];
+    state.demoKey = key;
+  }
+  return state.demo;
+}
+
+function intro(params) {
+  const w = demoPaths(params);
+  const m = Math.round(params.L/fine);
+  const end = Math.round(4/fine);
+  const a = series(end,k=>w[k],3);
+  const b = series(end,k=>increment(w,k,m),3);
+  const aw = symmetricChart("intro-w",4,a,{xticks:[0,1,2,3,4]});
+  const ax = symmetricChart("intro-x",4,b,{xticks:[0,1,2,3,4]});
+  if (!aw || !ax) return;
+  aw.line(a,color.green,1.55);aw.done();
+  ax.fill(0,-Math.sqrt(params.L),4,Math.sqrt(params.L),"#e3eee5");
+  ax.line(b,color.blue,1.55);ax.done();
+}
+
+function stepView(params) {
+  const w = demoPaths(params);
+  const stride = Number($("resolution").value);
+  const steps = Math.round(1/fine);
+  const n = steps/stride, h = fine*stride;
+  const shown = state.stepCount ?? n;
+  const coarse = series(shown*stride,k=>w[k],stride);
+  const all = series(steps,k=>w[k]);
+  const figure = symmetricChart("steps-chart",1,all,{xticks:[0,.25,.5,.75,1]});
+  if (!figure) return;
+  figure.line(all,color.soft,1);
+  figure.line(coarse,color.green,2.6);
+  for (const [t,value] of coarse) figure.dot(t,value,color.green,n>100?1:2.5);
+  const [cursorTime,cursorLevel]=coarse.at(-1);
+  if (shown<n || state.animation==="steps") {
+    const limit=symmetricLimit(all);
+    figure.segment(cursorTime,-limit,cursorTime,cursorLevel,color.green,1,[3,3]);
+  }
+  figure.dot(cursorTime,cursorLevel,color.green,4.5);
+  figure.done();
+  const time = shown*h;
+  const last = w[shown*stride]-(shown?w[(shown-1)*stride]:0);
+  $("step-read").textContent = "Шаг "+shown+" из "+n+" · t = "+fmtTime(time)+" · W = "+signed(w[shown*stride])+(shown?" · последнее ΔW = "+signed(last):"");
+  $("step-equations").innerHTML = '<div class="formula big">10 × 0,1 = 1</div><div class="formula big">100 × 0,01 = 1</div><div class="formula">Сейчас h = '+fmtTime(h)+', √h = '+decimals(Math.sqrt(h),3)+'</div>';
+}
+
+function windowView(params) {
+  const w = demoPaths(params);
+  const end = Math.round(demoLimit/fine), m = Math.round(params.L/fine);
+  const k = Math.min(end,Math.round(Number($("window-time").value)/fine));
+  const t = k*fine, x = increment(w,k,m);
+  const upper = series(end+m,j=>w[j],3);
+  const lower = series(end,j=>increment(w,j,m),3);
+  const timeEnd = demoLimit+params.L;
+  const top = symmetricChart("window-w",timeEnd,upper);
+  const bottom = symmetricChart("window-x",timeEnd,lower,{minimum:Math.max(params.b*1.12,Math.sqrt(params.L))});
+  if (!top || !bottom) return;
+  const range = symmetricLimit(upper);
+  top.fill(t,-range,t+params.L,range,"#def0e4");
+  top.line(upper,color.green,1.5);
+  top.segment(t,w[k],t+params.L,w[k],"#5c8776",1,[3,3]);
+  top.segment(t+params.L,w[k],t+params.L,w[k+m],color.blue,2.5);
+  top.dot(t,w[k],color.green,3.5);top.dot(t+params.L,w[k+m],color.green,3.5);
+  const direction=x<0?1:-1;
+  top.label(t,w[k],"W(t)",color.green,{side:"left",dy:-8});
+  top.label(t+params.L,w[k]+x/2,"X(t)",color.blue,{dy:4});
+  top.label(t+params.L,w[k+m],"W(t+L)",color.green,{dy:direction*12+4});
+  top.done();
+  const lowerRange=symmetricLimit(lower,Math.max(params.b*1.12,Math.sqrt(params.L)));
+  bottom.segment(0,params.b,timeEnd,params.b,color.amber,1.25,[4,4]);
+  bottom.line(lower,color.blue,1.5);
+  bottom.segment(t,0,t,x,color.blue,1.1,[3,3]);
+  bottom.dot(t,x,color.blue,4);
+  const first = firstOnPath(w.subarray(0,k+m+1),m,1,params.b);
+  if (Number.isFinite(first)) {
+    const crossTime=first*fine;
+    bottom.segment(crossTime,-lowerRange,crossTime,lowerRange,color.amber,1.15,[3,3]);
+    bottom.dot(crossTime,increment(w,first,m),color.amber,4.25);
+    bottom.label(crossTime,lowerRange,"τ ≈ "+fmtTime(crossTime),color.amber,{dy:13});
+  }
+  bottom.label(timeEnd,params.b,"b = "+fmtTime(params.b),color.amber,{side:"left",dy:-4});
+  bottom.done();
+  $("window-out").textContent = decimals(t,2);
+  $("window-read").textContent = "Окно ["+fmtTime(t)+"; "+fmtTime(t+params.L)+"]  ·  "+signed(w[k+m])+" − ("+signed(w[k])+") = "+signed(x)+(Number.isFinite(first)?"  ·  первое превышение при t = "+fmtTime(first*fine):"");
+  ensembleView(params,end,m,k);
+}
+
+function ensembleView(params, end, m, k) {
+  const kind = $("ensemble-kind").value;
+  const isX = kind === "X";
+  const spread = t => Math.sqrt(isX?params.L:t);
+  const value = (w, index) => isX?increment(w,index,m):w[index];
+  const lines = state.ensemble.map(w => series(end,i=>value(w,i),8));
+  const figure = symmetricChart("ensemble",demoLimit,lines.flat(),{minimum:2*spread(demoLimit)});
+  if (!figure) return;
+  const band = count => Array.from({length:51},(_,i) => {
+    const t = demoLimit*i/50;
+    return [t,count*spread(t)];
+  });
+  for (const count of [-2,-1,1,2]) figure.line(band(count),count*count===1?"#70a88d":"#bbcbbd",1,[4,3]);
+  for (const result of lines.slice(1)) figure.line(result,isX?"#b3c2d9":"#b4cabb",0.8);
+  figure.line(lines[0],isX?color.blue:color.green,1.65);
+  const span = 2*spread(demoLimit);
+  figure.segment(k*fine,-span,k*fine,span,"#637871",1,[3,3]);
+  figure.dot(k*fine,value(state.demo,k),isX?color.blue:color.green,3.5);
+  figure.done();
+  const current = spread(k*fine);
+  const inside = state.ensemble.filter(w=>Math.abs(value(w,k))<=current+1e-12).length;
+  $("ensemble-heading").textContent = isX?"У X разброс постоянный":"У W разброс растёт";
+  $("ensemble-read").textContent = "В пределах ±"+(isX?"√L":"√t")+" при t = "+decimals(k*fine,2)+": "+inside+" из "+lines.length+" траекторий. Теоретически около 68% при ненулевом разбросе.";
+}
+
+function dependenceView(params) {
+  const L = params.L;
+  const slider = $("lag");
+  slider.max = 1.5*L;
+  slider.step = L/100;
+  const s = Number(slider.value);
+  const shared = Math.max(0,L-s);
+  $("lag-out").textContent = decimals(s,3);
+  $("overlap-read").textContent = shared>0 ? "Общий отрезок длиной "+fmtTime(shared)+" входит в оба прироста." : "Общих приращений нет. Приросты в двух окнах независимы.";
+  const diagram = chart("overlap",0,2.5*L,0,1,{noY:true,xticks:[0,0.5*L,L,1.5*L,2*L,2.5*L]});
+  const cov = chart("covariance",0,1.5*L,0,1.12*L,{xticks:[0,0.5*L,L,1.5*L],yticks:[0,0.5*L,L]});
+  if (!diagram || !cov) return;
+  if (shared>0) diagram.fill(s,0.16,L,0.9,"#f3e2c7");
+  diagram.fill(0,0.65,L,0.79,"#83b9a3");
+  diagram.fill(s,0.31,s+L,0.45,"#97b6de");
+  diagram.label(L/2,0.83,"Первое окно");
+  diagram.label(s+L/2,0.49,"Второе окно");
+  diagram.done();
+  cov.line([[0,L],[L,0],[1.5*L,0]],color.green,2.4);
+  cov.segment(s,0,s,shared,color.amber,1,[3,3]);
+  cov.dot(s,shared,color.amber,4);
+  cov.done();
+}
+
+function horizon(L) {
+  return Math.max(40,25*L);
+}
+
+function pairedHits(w, m, max, b, next) {
+  const hits = [Infinity,Infinity,Infinity];
+  const scale = Math.sqrt(fine);
+  w[0] = 0;
+  for (let j=1;j<=m;j++) w[j] = w[j-1]+scale*next();
+  if (w[m]>b) return [0,0,0];
+  for (let k=1;k<=max;k++) {
+    w[m+k] = w[m+k-1]+scale*next();
+    if (increment(w,k,m)<=b) continue;
+    for (let i=0;i<strides.length;i++) if (!Number.isFinite(hits[i]) && k%strides[i]===0) hits[i] = k*fine;
+    if (Number.isFinite(hits[0])) break;
+  }
+  return hits;
+}
+
+const dataKey = p => [p.seed,p.L,p.b,p.n].join("/");
+function stopJob() {
+  clearTimeout(state.runTimer);
+  state.job = null;
+}
+
+function ensureData(params) {
+  const key = dataKey(params);
+  if (state.dataset?.key===key || state.job?.key===key) return;
+  stopJob();
+  const m = Math.round(params.L/fine), T = horizon(params.L), max = Math.round(T/fine);
+  const w = new Float64Array(max+m+1);
+  const times = strides.map(()=>new Float64Array(params.n));
+  const job = {key,completed:0,total:params.n};
+  state.job=job;
+  function batch() {
+    if (state.job!==job) return;
+    const deadline = performance.now()+17;
+    do {
+      const pathSeed = params.seed+53197+Math.imul(0x9E3779B1,job.completed);
+      const hits = pairedHits(w,m,max,params.b,randomNormal(pathSeed));
+      hits.forEach((value,i)=>{times[i][job.completed]=value;});
+      job.completed++;
+    } while(job.completed<job.total && performance.now()<deadline);
+    if (job.completed<job.total) {
+      const status = "Считаем траектории · "+number(job.completed)+" из "+number(job.total);
+      $("result-status").textContent=status;
+      $("grid-status").textContent=status;
+      state.runTimer=setTimeout(batch,0);
+    } else {
+      state.dataset={key,T,times,rows:times.map(values=>summarize(values,params.L,T)),running:runningStats(times.at(-1),T)};
+      state.job=null;
+      render();
+    }
+  }
+  state.runTimer=setTimeout(batch,25);
+}
+
+function summarize(times, L, T) {
+  const observed = [...times].filter(Number.isFinite).sort((a,b)=>a-b);
+  const n = times.length;
+  const zeros = observed.filter(value=>value===0).length;
+  const byL = observed.filter(value=>value<=L+1e-10).length;
+  const missing = n-observed.length;
+  const conditionalMean = observed.length?observed.reduce((a,b)=>a+b,0)/observed.length:NaN;
+  const mean = times.reduce((total,value)=>total+Math.min(T,value),0)/n;
+  const variance = n<2?NaN:times.reduce((total,value)=>total+(Math.min(T,value)-mean)**2,0)/(n-1);
+  return {observed,n,zeros,byL,missing,mean,variance,conditionalMean};
+}
+
+function runningStats(values, T) {
+  let mean=0, squared=0;
+  const rows=[];
+  for (const [i,time] of values.entries()) {
+    const value=Math.min(T,time);
+    const k=i+1;
+    const delta=value-mean;
+    mean+=delta/k;
+    squared+=delta*(value-mean);
+    const error=k>1?Math.sqrt(Math.max(0,squared/((k-1)*k))):0;
+    rows.push({k,mean,error});
+  }
+  return rows;
+}
+
+function statMarkup(label,value,sub="") {
+  return '<div class="stat"><small>'+label+'</small><strong>'+value+'</strong><small class="sub">'+sub+'</small></div>';
+}
+
+function resultsView(params) {
+  const data = state.dataset;
+  const c = params.b/Math.sqrt(params.L);
+  const theory = normalRightTail(c);
+  $("zero-note").textContent = "В первом окне X₀ = W(L). Если прирост уже выше b, по непрерывности он остаётся выше b и чуть после нуля. Теоретический шанс такого старта 1 − Φ(c) составляет "+(theory>=0.00005?percent(theory):"меньше 0,005%")+".";
+  const ready=!!data && data.key===dataKey(params);
+  const k=ready?(state.sampleCount??params.n):0;
+  $("sample-count").max=params.n;
+  $("sample-count").value=k;
+  $("sample-out").textContent=number(k)+" / "+number(params.n);
+  for (const id of ["results-play","results-start","results-next","sample-count"]) $(id).disabled=!ready;
+  $("results-next").disabled=!ready||k===params.n;
+  $("results-play").textContent=state.animation==="results"?"Пауза":k===params.n?"Накопить выборку":k===0?"Запустить":"Продолжить";
+  if (!data || data.key!==dataKey(params)) {
+    $("result-stats").innerHTML = "";
+    $("event-stats").innerHTML = "";
+    $("hist-note").textContent = "Готовим выборку…";
+    $("mean-key").hidden = true;
+    $("result-status").textContent = "Готовим выборку…";
+    $("cdf-read").textContent = "";
+    for (const id of ["histogram","ecdf","tail","running"]) $(id).width=1;
+    return;
+  }
+  const full=data.rows.at(-1);
+  const result=k===params.n?full:k?summarize(data.times.at(-1).subarray(0,k),params.L,data.T):null;
+  const right=data.T;
+  const z = confidenceQuantiles[params.confidence];
+  const roundedCI=Math.round(100*params.confidence)+"%-й ДИ среднего до T";
+  if (!result) {
+    $("result-stats").innerHTML=statMarkup("Траекторий","0","из "+number(params.n))+
+      ["Атом в нуле","Среднее до T","Дисперсия до T",roundedCI].map(label=>statMarkup(label,"—")).join("");
+    $("result-status").textContent="Выборка готова. Запусти анимацию или добавь одну траекторию.";
+    $("event-stats").innerHTML=statMarkup("Доля успевших до T","—")+statMarkup("Среднее среди успевших","—");
+    $("hist-note").textContent="Добавь наблюдения, чтобы построить гистограмму.";
+    $("mean-key").hidden=true;
+    $("cdf-read").textContent="Первая точка появится вместе с первым наблюдением.";
+    const labels={yticks:[0,.25,.5,.75,1],yLabel:value=>Math.round(100*value)+"%"};
+    for (const id of ["histogram","ecdf","tail"]) chart(id,0,right,0,1.025,labels)?.done();
+    runningView(data,0,z);
+    return;
+  }
+  const half = z*Math.sqrt(result.variance/result.n);
+  $("result-stats").innerHTML =
+    statMarkup("Траекторий",number(result.n),"из "+number(params.n)+" · шаг "+fmtTime(fine))+
+    statMarkup("Атом в нуле",percent(result.zeros/result.n),number(result.zeros)+" траекторий")+
+    statMarkup("Среднее до T",decimals(result.mean,3),"min(τₕ, T)")+
+    statMarkup("Дисперсия до T",Number.isFinite(result.variance)?decimals(result.variance,3):"—","выборочная")+
+    statMarkup(roundedCI,Number.isFinite(half)?"["+decimals(Math.max(0,result.mean-half),3)+"; "+decimals(Math.min(data.T,result.mean+half),3)+"]":"—","по сетке");
+  $("event-stats").innerHTML =
+    statMarkup("Успели до T = "+fmtTime(data.T),percent(result.observed.length/result.n),
+      number(result.observed.length)+" из "+number(result.n)+" · оценка P(τₕ ≤ T)")+
+    statMarkup("Среднее среди успевших",Number.isFinite(result.conditionalMean)?decimals(result.conditionalMean,3):"—",
+      "Оценка E[τₕ | τₕ ≤ T]");
+  $("result-status").textContent = result.missing
+    ? number(result.missing)+" из "+number(result.n)+" траекторий без превышения до T = "+fmtTime(data.T)+". Они входят в знаменатель ЭФР."
+    : "Все показанные траектории превысили порог до горизонта T = "+fmtTime(data.T)+".";
+  histogramView(result,right);
+  cdfView(result,right);
+  if ($("tail-detail").open) tailView(result,right,params.b);
+  runningView(data,k,z);
+}
+
+function histogramView(result,right) {
+  const conditional=$("hist-mode").value==="conditional";
+  const denominator=conditional?result.observed.length:result.n;
+  const mean=conditional?result.conditionalMean:NaN;
+  $("mean-key").hidden=!Number.isFinite(mean);
+  $("mean-key").textContent=conditional?"Среднее среди успевших":"Среднее";
+  $("hist-note").textContent=conditional
+    ? denominator?"Доли среди "+number(denominator)+" траекторий, успевших до T, включая пересечение при τ = 0.":"До T никто не успел. Условную гистограмму построить нельзя."
+    : "Доли от всех "+number(result.n)+" показанных траекторий. В столбиках только пересечения до T.";
+  if (!denominator) {
+    chart("histogram",0,right,0,1,{yticks:[0,.25,.5,.75,1],yLabel:v=>Math.round(v*100)+"%"})?.done();
+    return;
+  }
+  const binWidth = right/32;
+  const bins = Array(32).fill(0);
+  for (const value of result.observed) if (value>0) bins[Math.min(31,Math.floor(value/binWidth))]++;
+  const peak = Math.max(1,result.zeros,...bins)/denominator;
+  const top = peak*1.12;
+  const figure = chart("histogram",-1.5*binWidth,right,0,top,{
+    xticks:[0,right/4,right/2,3*right/4,right],yticks:[0,top/4,top/2,3*top/4,top],yLabel:v=>Math.round(v*100)+"%"
+  });
+  if (!figure) return;
+  for (const [i,bin] of bins.entries()) figure.fill(i*binWidth,0,(i+0.86)*binWidth,bin/denominator,color.blue);
+  figure.fill(-1.2*binWidth,0,-0.24*binWidth,result.zeros/denominator,color.amber);
+  if (Number.isFinite(mean)) figure.segment(mean,0,mean,top,color.green,1.4,[4,3]);
+  figure.done();
+}
+
+function cdfView(result,right) {
+  const slider = $("deadline");
+  slider.max = right;
+  const t = Number(slider.value);
+  let count=0;
+  const points=[[0,0]];
+  for (const [i,value] of result.observed.entries()) {
+    if (value<=t+1e-10) count++;
+    points.push([value,(i+1)/result.n]);
+  }
+  points.push([right,result.observed.length/result.n]);
+  const figure = chart("ecdf",0,right,0,1.025,{yticks:[0,.25,.5,.75,1],yLabel:v=>Math.round(v*100)+"%"});
+  if (!figure) return;
+  figure.line(points,color.blue,1.8,[],true);
+  figure.segment(t,0,t,count/result.n,color.green,1.2,[3,3]);
+  figure.dot(t,count/result.n,color.green,4);
+  figure.dot(0,result.zeros/result.n,color.amber,3.25);
+  figure.done();
+  $("deadline-out").textContent=decimals(t,2);
+  $("cdf-read").textContent="К t = "+decimals(t,2)+" успели "+number(count)+" из "+number(result.n)+"  ·  "+percent(count/result.n);
+}
+
+function tailView(result,right,b) {
+  const plot = chart("tail",0,right,0,1.025,{yticks:[0,.25,.5,.75,1],yLabel:v=>Math.round(v*100)+"%"});
+  if (!plot) return;
+  const empirical = [[0,1-result.zeros/result.n]];
+  for (let i=result.zeros;i<result.observed.length;i++) empirical.push([result.observed[i],1-(i+1)/result.n]);
+  empirical.push([right,result.missing/result.n]);
+  const theory = Array.from({length:241},(_,i)=>{
+    const t = right*(i/240)**2;
+    return [t,b===0?0:t===0?1:Math.max(0,1-2*normalRightTail(b/Math.sqrt(t)))];
+  });
+  plot.line(theory,color.green,1.6,[4,4]);
+  plot.line(empirical,color.blue,1.75,[],true);
+  plot.done();
+}
+
+function runningView(data,k,z) {
+  const xmax=data.times.at(-1).length;
+  const ymax=data.running.reduce((limit,row)=>Math.max(limit,(row.mean+z*row.error)*1.06),1);
+  const plot=chart("running",0,xmax,0,ymax,{yLabel:value=>decimals(value,1)});
+  if (!plot) return;
+  const points=data.running.slice(0,k);
+  const errors=points.slice(1);
+  plot.line(errors.map(({k,mean,error})=>[k,Math.min(data.T,mean+z*error)]),color.green,1,[4,3]);
+  plot.line(errors.map(({k,mean,error})=>[k,Math.max(0,mean-z*error)]),color.green,1,[4,3]);
+  plot.line(points.map(({k,mean})=>[k,mean]),color.blue,1.7);
+  const last=points.at(-1);
+  if (last) plot.dot(last.k,last.mean,color.blue,3.2);
+  plot.done();
+}
+
+function firstOnPath(w, m, stride, b) {
+  for (let k=0;k<w.length-m;k+=stride) if (increment(w,k,m)>b) return k;
+  return Infinity;
+}
+
+function compareView(params) {
+  const m = Math.round(params.L/fine);
+  const key = [params.seed,params.L,params.b,state.comparisonNumber].join("/");
+  if (state.comparison?.key!==key) {
+    let example;
+    for (let i=0;i<64;i++) {
+      const w = path(params.seed+303+113*i+997*state.comparisonNumber,Math.round((8+params.L)/fine));
+      const dense = firstOnPath(w,m,1,params.b);
+      const coarse = firstOnPath(w,m,strides[0],params.b);
+      example = {key,w,dense,coarse};
+      if (Number.isFinite(dense) && (!Number.isFinite(coarse) || coarse-dense>=strides[0])) break;
+    }
+    state.comparison=example;
+  }
+  const {w,dense,coarse} = state.comparison;
+  $("focus-cross").disabled = !Number.isFinite(dense);
+  const zoom = $("focus-cross").checked && Number.isFinite(dense);
+  const start = zoom ? Math.max(0,dense-55) : 0;
+  const stop = zoom ? Math.min(3200,dense+65) : Number.isFinite(coarse) ? Math.min(3200,Math.max(300,coarse+120)) : 3200;
+  const from = start*fine, to = stop*fine;
+  const finePath = Array.from({length:stop-start+1},(_,i)=>[(start+i)*fine,increment(w,start+i,m)]);
+  const y = symmetricLimit(finePath,Math.max(0.5,params.b*1.12));
+  const lower = zoom ? Math.min(params.b,...finePath.map(point=>point[1]))-.08 : -y;
+  const upper = zoom ? Math.max(params.b,...finePath.map(point=>point[1]))+.08 : y;
+  const plot = chart("compare",from,to,lower,upper,{yLabel:value=>decimals(value,2)});
+  if (!plot) return;
+  plot.line(finePath,color.blue,1.45);
+  plot.segment(from,params.b,to,params.b,color.dark,1,[4,4]);
+  for (let i=Math.ceil(start/strides[0])*strides[0];i<=stop;i+=strides[0]) plot.dot(i*fine,increment(w,i,m),color.amber,zoom?4:2.1);
+  if (Number.isFinite(dense)) plot.segment(dense*fine,lower,dense*fine,increment(w,dense,m),color.blue,1,[4,3]);
+  if (Number.isFinite(coarse)) plot.segment(coarse*fine,lower,coarse*fine,increment(w,coarse,m),color.amber,1,[4,3]);
+  plot.done();
+  const say = index => Number.isFinite(index)?fmtTime(index*fine):"не найдено до 8";
+  $("compare-read").textContent="Мелкая сетка: "+say(dense)+"  ·  грубая: "+say(coarse);
+  const data = state.dataset;
+  $("grid-rows").innerHTML="";
+  if (!data || data.key!==dataKey(params)) {
+    $("grid-status").textContent="Готовим выборку…";
+    return;
+  }
+  $("grid-status").textContent=number(params.n)+" траекторий · горизонт "+fmtTime(data.T);
+  $("grid-rows").innerHTML=data.rows.map((row,i)=>"<tr><td>"+fmtTime(strides[i]*fine)+"</td><td>"+decimals(row.mean,3)+"</td><td>"+percent(row.byL/row.n)+"</td><td>"+number(row.missing)+"</td></tr>").join("");
+}
+
+function conclusion(params) {
+  const c=params.b/Math.sqrt(params.L);
+  $("conclusion-params").textContent="L = "+fmtTime(params.L)+" · b = "+fmtTime(params.b)+" · c = "+decimals(c,3)+" · n = "+number(params.n)+" · seed "+params.seed+" · h = "+fmtTime(fine);
+  const data=state.dataset;
+  const ready=data?.key===dataKey(params);
+  $("conclusion-grid").hidden=!ready;
+  if (!ready) {
+    $("conclusion-status").textContent="Готовим выборку…";
+    $("conclusion-rows").replaceChildren();
+    return;
+  }
+  const result=data.rows.at(-1);
+  const z=confidenceQuantiles[params.confidence];
+  const half=z*Math.sqrt(result.variance/result.n);
+  const median=result.observed[Math.ceil(result.n/2)-1];
+  const format=value=>Number.isFinite(value)?decimals(value,3):"—";
+  const interval=Number.isFinite(half)?"["+format(result.mean-half)+"; "+format(result.mean+half)+"]":"—";
+  $("conclusion-status").textContent=result.missing?"Для части траекторий известно, что сеточное время превышения больше горизонта. В среднем до T они учитываются как T.":"Использована вся выборка, независимо от положения ползунка на вкладке «Время превышения».";
+  const rows=[
+    ["Успели до T",percent(result.observed.length/result.n),"Оценка P(τₕ ≤ T)"],
+    ["Среднее среди успевших",format(result.conditionalMean),"Оценка E[τₕ | τₕ ≤ T]"],
+    ["Среднее до T",format(result.mean),Math.round(100*params.confidence)+"%-й ДИ "+interval],
+    ["Дисперсия min(τₕ, T)",format(result.variance),"В квадрате единиц времени"],
+    ["Медиана",format(median),Number.isFinite(median)?"Первый узел, где ЭФР достигает 50%":"ЭФР не достигла 50% до T"],
+    ["Доля τ = 0",percent(result.zeros/result.n),"Теория "+percent(normalRightTail(c))],
+    ["Доля τ > L",percent(1-result.byL/result.n),"К моменту L превышения ещё нет"],
+    ["Без превышения до T",number(result.missing)+" из "+number(result.n),"Горизонт T = "+fmtTime(data.T)]
+  ];
+  $("conclusion-rows").innerHTML=rows.map(([label,value,note])=>'<tr><th scope="row">'+label+'</th><td>'+value+'</td><td>'+note+'</td></tr>').join("");
+  const coarse=data.times[0], dense=data.times.at(-1);
+  const foundEarlier=dense.filter((value,i)=>value<coarse[i]).length;
+  $("conclusion-grid").textContent="На мелкой сетке превышение обнаружено раньше на "+number(foundEarlier)+" из "+number(result.n)+" траекторий. Шаги "+fmtTime(strides[0]*fine)+" и "+fmtTime(fine)+".";
+}
+
+const views = {overview:intro,steps:stepView,window:windowView,depend:dependenceView,results:resultsView,grid:compareView,conclusion};
+function render() {
+  const params = settings();
+  $("length-out").textContent = decimals(params.L,2);
+  $("b-out").textContent = decimals(params.b,2);
+  $("ratio").textContent = "c = "+decimals(params.b/Math.sqrt(params.L),2);
+  views[state.tab]?.(params);
+}
+
+function update() {
+  const params = settings();
+  if (state.animation==="results" && state.dataset?.key!==dataKey(params)) stopAnimation();
+  if (state.dataset?.key!==dataKey(params)) state.sampleCount=null;
+  render();
+  if (state.job && state.job.key!==dataKey(params)) stopJob();
+  if (state.tab==="results" || state.tab==="grid" || state.tab==="conclusion") ensureData(params);
+}
+
+function stopAnimation() {
+  cancelAnimationFrame(state.animationFrame);
+  state.animation=null;
+  const steps=400/Number($("resolution").value);
+  $("steps-play").textContent=state.stepCount!==null&&state.stepCount<steps?"Продолжить":"Построить по шагам";
+  const windowSteps=Math.round(demoLimit/fine);
+  $("window-play").textContent=state.windowProgress!==null&&state.windowProgress<windowSteps?"Продолжить":"Двигать окно";
+}
+
+function animate(kind) {
+  const active = state.animation===kind;
+  stopAnimation();
+  if (active) {render();return;}
+  const steps=400/Number($("resolution").value);
+  const windowSteps=Math.round(demoLimit/fine);
+  const n=settings().n;
+  const end={steps,window:windowSteps,results:n}[kind];
+  const startPosition={
+    steps:state.stepCount??steps,
+    window:state.windowProgress??0,
+    results:state.sampleCount??n
+  }[kind];
+  let position=startPosition===end?0:startPosition;
+  const duration={steps:5100,window:7200,results:11500}[kind];
+  const btn={steps:"steps-play",window:"window-play",results:"results-play"}[kind];
+  const setPosition=value=>{
+    if (kind==="steps") state.stepCount=value;
+    else if (kind==="window") {
+      state.windowProgress=value;
+      $("window-time").value=String(value*fine);
+    }
+    else state.sampleCount=value;
+  };
+  state.animation=kind;
+  $(btn).textContent="Пауза";
+  setPosition(position);
+  render();
+  let previous;
+  let painted=-1;
+  function frame(now) {
+    if (state.animation!==kind) return;
+    const elapsed=previous===undefined?0:Math.min(100,Math.max(0,now-previous));
+    previous=now;
+    position=Math.min(end,position+end*elapsed*Number($("speed").value)/duration);
+    const value=Math.floor(position);
+    if (value===end) {
+      setPosition(end);
+      stopAnimation();
+      render();
+      return;
+    }
+    if (value!==painted) {
+      setPosition(value);
+      render();
+      painted=value;
+    }
+    state.animationFrame=requestAnimationFrame(frame);
+  }
+  state.animationFrame=requestAnimationFrame(frame);
+}
+
+function openTab(id, focus=false) {
+  stopAnimation();
+  state.tab=id;
+  const index=tabButtons.findIndex(button=>button.getAttribute("aria-controls")===id);
+  tabButtons.forEach((button,i)=>{
+    const selected=i===index;
+    button.setAttribute("aria-selected",selected);
+    button.tabIndex=selected?0:-1;
+    $(button.getAttribute("aria-controls")).hidden=!selected;
+  });
+  if (focus) tabButtons[index].focus({preventScroll:true});
+  $("where").textContent="Раздел "+(index+1)+" из "+tabButtons.length;
+  $("prev").disabled=index===0;
+  $("next").disabled=index===tabButtons.length-1;
+  document.documentElement.scrollTop=0;
+  update();
+}
+
+tabButtons.forEach((button,i)=>{
+  button.onclick=()=>openTab(button.getAttribute("aria-controls"));
+  button.onkeydown=event=>{
+    const shift={ArrowUp:-1,ArrowLeft:-1,ArrowDown:1,ArrowRight:1}[event.key];
+    const index=event.key==="Home"?0:event.key==="End"?tabButtons.length-1:
+      shift?(i+shift+tabButtons.length)%tabButtons.length:null;
+    if (index===null) return;
+    event.preventDefault();
+    openTab(tabButtons[index].getAttribute("aria-controls"),true);
+  };
+});
+document.querySelectorAll("[data-go]").forEach(button=>{button.onclick=()=>openTab(button.dataset.go,true);});
+$("prev").onclick=()=>tabButtons[tabButtons.findIndex(button=>button.getAttribute("aria-selected")==="true")-1].click();
+$("next").onclick=()=>tabButtons[tabButtons.findIndex(button=>button.getAttribute("aria-selected")==="true")+1].click();
+$("length").oninput=()=>{
+  const lag=$("lag");
+  lag.max=1.5*settings().L;
+  update();
+};
+$("barrier").oninput=update;
+for (const id of ["count","confidence"]) $(id).onchange=update;
+$("seed").onchange=()=>{
+  $("seed").value=Math.max(1,Math.min(999999,Math.round(Number($("seed").value)||2026)));
+  state.pathNumber=0;
+  update();
+};
+$("reset").onclick=()=>{
+  stopAnimation();stopJob();$("length").value="1";$("barrier").value="1.5";$("count").value="1000";
+  $("confidence").value=".95";$("seed").value="2026";$("speed").value="1";$("resolution").value="4";$("window-time").value="2";
+  $("ensemble-kind").value="X";$("lag").max="1.5";$("lag").step=".01";$("lag").value=".25";$("deadline").value="1";
+  $("focus-cross").checked=false;
+  state.pathNumber=0;state.comparisonNumber=0;state.stepCount=null;state.windowProgress=null;state.sampleCount=null;
+  stopAnimation();
+  update();
+};
+$("resolution").onchange=()=>{state.stepCount=null;stopAnimation();render();};
+function newTrajectory() {
+  state.stepCount=null;
+  stopAnimation();
+  state.pathNumber++;
+  render();
+}
+$("new-path").onclick=newTrajectory;
+$("window-new-path").onclick=newTrajectory;
+$("steps-play").onclick=()=>animate("steps");
+$("window-play").onclick=()=>animate("window");
+$("window-time").oninput=()=>{state.windowProgress=Math.round(Number($("window-time").value)/fine);stopAnimation();render();};
+$("ensemble-kind").onchange=render;
+$("lag").oninput=render;
+$("deadline").oninput=render;
+$("results-play").onclick=()=>animate("results");
+$("results-start").onclick=()=>{stopAnimation();state.sampleCount=0;render();};
+$("results-next").onclick=()=>{stopAnimation();state.sampleCount=Math.min(settings().n,(state.sampleCount??settings().n)+1);render();};
+$("sample-count").oninput=()=>{stopAnimation();state.sampleCount=Number($("sample-count").value);render();};
+$("hist-mode").onchange=render;
+$("tail-detail").ontoggle=()=>{if (state.tab==="results" && $("tail-detail").open) render();};
+$("find-cross").onclick=()=>{state.comparisonNumber++;render();};
+$("focus-cross").onchange=render;
+let resizeFrame;
+window.addEventListener("resize",()=>{
+  cancelAnimationFrame(resizeFrame);
+  resizeFrame=requestAnimationFrame(render);
+});
+openTab("overview");
+</script>
+</body>
+</html>
